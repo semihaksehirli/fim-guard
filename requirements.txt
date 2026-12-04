@@ -1,0 +1,5 @@
+# Runtime: Python standard library only.
+# Development / testing:
+pytest>=7
+# Only used to regenerate report figures (optional):
+matplotlib>=3.5

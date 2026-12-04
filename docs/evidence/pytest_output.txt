@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 22 items
+
+tests/test_fim.py::test_tc1_baseline_then_unchanged_check_is_clean PASSED [  4%]
+tests/test_fim.py::test_tc1b_detects_added_modified_deleted PASSED       [  9%]
+tests/test_fim.py::test_tc2_missing_directory_rejected PASSED            [ 13%]
+tests/test_fim.py::test_tc2b_missing_and_corrupt_baseline_rejected PASSED [ 18%]
+tests/test_fim.py::test_tc2c_bad_report_format_rejected PASSED           [ 22%]
+tests/test_fim.py::test_tc3_dropper_with_double_extension_is_high_risk PASSED [ 27%]
+tests/test_fim.py::test_tc3b_tampered_baseline_is_detected PASSED        [ 31%]
+tests/test_fim.py::test_tc3c_hmac_key_protects_baseline PASSED           [ 36%]
+tests/test_fim.py::test_tc3d_permission_change_detected PASSED           [ 40%]
+tests/test_fim.py::test_tc4_empty_file_and_unicode_and_spaces PASSED     [ 45%]
+tests/test_fim.py::test_tc4b_large_file_hash_matches_reference PASSED    [ 50%]
+tests/test_fim.py::test_tc4c_symlinks_not_followed_and_excludes_honoured PASSED [ 54%]
+tests/test_fim.py::test_tc4d_entropy_values PASSED                       [ 59%]
+tests/test_fim.py::test_tc5_unreadable_file_recorded_not_fatal PASSED    [ 63%]
+tests/test_fim.py::test_tc5b_known_limitation_xor_obfuscated_pe_is_missed PASSED [ 68%]
+tests/test_fim.py::test_tc5c_detection_metrics_on_labeled_set PASSED     [ 72%]
+tests/test_fim.py::test_diff_states_pure_function PASSED                 [ 77%]
+tests/test_fim.py::test_csv_formula_injection_neutralised PASSED         [ 81%]
+tests/test_fim.py::test_html_report_escapes_hostile_filenames PASSED     [ 86%]
+tests/test_fim.py::test_tc6_watch_alerts_once_per_new_change_and_reports_resolution PASSED [ 90%]
+tests/test_fim.py::test_tc6b_watch_rejects_bad_interval_and_cycles PASSED [ 95%]
+tests/test_fim.py::test_tc6c_watch_refuses_tampered_baseline PASSED      [100%]
+
+============================== 22 passed in 0.11s ==============================
+METRICS TP=10 FP=2 FN=2 TN=23 precision=0.833 recall=0.833 accuracy=0.892

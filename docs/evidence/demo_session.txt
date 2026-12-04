@@ -1,0 +1,33 @@
+$ python samples/make_samples.py demo
+created demo/clean and demo/labeled (37 labeled files)
+
+$ python -m fim init demo/clean -b demo/baseline.json
+INFO baseline created: 7 files from /home/claude/fim_project/demo/clean -> demo/baseline.json
+
+$ python -m fim check demo/clean -b demo/baseline.json   (no changes)
+INFO check done: 7 files, 0 findings (H=0 M=0 L=0); reports: demo/reports_clean/fim_report.json
+exit code: 0
+
+$ (simulated intrusion: modify README.txt, delete config.json, drop invoice.pdf.exe and a disguised vacation.jpg)
+$ python -m fim check demo/clean -b demo/baseline.json -f json,csv,html
+WARNING ALERT ADDED       HIGH   docs/invoice.pdf.exe [DOUBLE_EXTENSION]
+WARNING ALERT ADDED       HIGH   images/vacation.jpg [EXECUTABLE_DISGUISED]
+WARNING ALERT MODIFIED    MEDIUM README.txt [-]
+WARNING ALERT DELETED     MEDIUM src/config.json [-]
+INFO check done: 8 files, 4 findings (H=2 M=2 L=0); reports: demo/reports/fim_report.json, demo/reports/fim_report.csv, demo/reports/fim_report.html
+exit code: 1
+
+$ python -m fim watch demo/clean -b demo/baseline.json -i 1 --cycles 7 -f json,html
+$ (in a second terminal: drop invoice.pdf.exe, then edit README.txt, then delete invoice.pdf.exe)
+INFO watching demo/clean every 1.0s (Ctrl+C to stop)
+INFO cycle 1: 7 files, 0 current findings, 0 new
+INFO cycle 2: 7 files, 0 current findings, 0 new
+WARNING ALERT ADDED       HIGH   docs/invoice.pdf.exe [DOUBLE_EXTENSION]
+INFO cycle 3: 8 files, 1 current findings, 1 new
+INFO cycle 4: 8 files, 1 current findings, 0 new
+WARNING ALERT MODIFIED    MEDIUM README.txt [-]
+INFO cycle 5: 8 files, 2 current findings, 1 new
+INFO cycle 6: 8 files, 2 current findings, 0 new
+INFO RESOLVED ADDED       docs/invoice.pdf.exe (back to baseline state)
+INFO cycle 7: 7 files, 1 current findings, 0 new
+exit code: 1
